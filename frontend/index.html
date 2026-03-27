@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faction Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="theme-selector-container">
+    <select id="themeSelector" onchange="changeTheme(this.value)" title="Select Theme">
+      <option value="light">Light</option>
+      <option value="dark-gray">Dark Gray</option>
+      <option value="black">Black</option>
+      <option value="ocean-blue">Ocean Blue</option>
+      <option value="violet">Violet</option>
+      <option value="forest-green">Forest Green</option>
+    </select>
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <h1>Faction Dashboard</h1>
+      <p class="subtitle">Member Performance & Activity Analytics</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="progressSection" class="progress-section hidden">
+      <div class="progress-container">
+        <p id="progressMessage">Starting...</p>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressPercent">0%</p>
+      </div>
+    </div>
+
+    <section class="controls-section">
+      <div class="control-group">
+        <input type="text" id="apiKey" placeholder="Enter your Torn API key" onkeypress="handleKey(event)">
+        <button id="loadButton" onclick="loadFaction()" class="btn-primary">Load Faction</button>
+      </div>
+
+      <div class="control-group">
+        <label for="factionType">Faction Type:</label>
+        <select id="factionType" onchange="recalculateScores()">
+          <option value="war">War</option>
+          <option value="reviver">Reviver</option>
+          <option value="hybrid" selected>Hybrid</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="filters-section hidden">
+      <h3>Filter Members</h3>
+      <div class="filter-buttons">
+        <button onclick="setFilter('all')" class="filter-btn">All</button>
+        <button onclick="setFilter('active')" class="filter-btn">Active</button>
+        <button onclick="setFilter('medium')" class="filter-btn">Medium</button>
+        <button onclick="setFilter('inactive')" class="filter-btn">Inactive</button>
+        <button onclick="setFilter('new member')" class="filter-btn">New Member</button>
+      </div>
+    </section>
+
+    <section class="members-section">
+      <div id="members" class="members-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
